@@ -14,25 +14,32 @@ public class ShoppingCart {
 	    return new ArrayList<>(cartItems);
 	}
 	
-    public void addToCart(Product product, int quantity) {
-    	    if (product == null || quantity <= 0) {
-    	        System.out.println("Invalid product or quantity!");
-    	        return;
-    	        
-    	    }    
-    	    for (CartItem item : cartItems) {
-
-    	        if (item.getProduct().getProductId() == product.getProductId()) {
-
-    	            item.setQuantity(item.getQuantity() + quantity);
-    	            System.out.println("Cart quantity updated!");
-    	            return;
-    	        }
-    	    }	    
-    	    CartItem newItem = new CartItem(product, quantity);
-    	    cartItems.add(newItem);
-    	    System.out.println("Product added to cart successfully!");
-    }
+	public void addToCart(Product product, int quantity) {
+	    if (product == null || quantity <= 0) {
+	        System.out.println("Invalid product or quantity!");
+	        return;
+	    }
+	    if (quantity > product.getStockQuantity()) {
+	        System.out.println("Insufficient stock!");
+	        return;
+	    }
+	    for (CartItem item : cartItems) {
+	        if (item.getProduct().getProductId() == product.getProductId()) {
+	            int updatedQuantity = item.getQuantity() + quantity;
+	            if (updatedQuantity > product.getStockQuantity()) {
+	                System.out.println("Insufficient stock!");
+	                return;
+	            }
+	            item.setQuantity(updatedQuantity);
+	            System.out.println("Cart quantity updated!");
+	            return;
+	        }
+	    }
+	    CartItem newItem = new CartItem(product, quantity);
+	    cartItems.add(newItem);
+	    System.out.println("Product added to cart successfully!");
+	}
+	
     public void removeFromCart(int productId) {
         Iterator<CartItem> iterator = cartItems.iterator();
         while (iterator.hasNext()) {
@@ -58,6 +65,10 @@ public class ShoppingCart {
     public void increaseQuantity(int productId) {
         for (CartItem item : cartItems) {
             if (item.getProduct().getProductId() == productId) {
+                if (item.getQuantity() >= item.getProduct().getStockQuantity()) {
+                    System.out.println("Insufficient stock!");
+                    return;
+                }
                 item.setQuantity(item.getQuantity() + 1);
                 System.out.println("Quantity increased!");
                 return;
@@ -65,6 +76,7 @@ public class ShoppingCart {
         }
         System.out.println("Product not found in cart!");
     }
+    
     public void decreaseQuantity(int productId) {
         for (CartItem item : cartItems) {
             if (item.getProduct().getProductId() == productId) {

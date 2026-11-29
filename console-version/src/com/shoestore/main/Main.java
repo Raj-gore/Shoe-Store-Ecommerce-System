@@ -75,8 +75,8 @@ public class Main {
     // DAY 5 - PRODUCT CATALOG
         System.out.println("\n========== DAY 5: PRODUCT CATALOG ==========");
 
-        Product p1 = new Product(101, "Air Max", "Nike", 5999.0, "Running");
-        Product p2 = new Product(102, "Ultraboost", "Adidas", 7999.0, "Casual");
+        Product p1 = new Product(101, "Air Max", "Nike", 5999, "Running", 10);
+        Product p2 = new Product(102, "Ultraboost", "Adidas", 7999, "Running", 5);
 
      // DAY 6 - PRODUCT SERVICE
         System.out.println("\n========== DAY 6: PRODUCT SERVICE ==========");
@@ -102,7 +102,7 @@ public class Main {
             
      // DAY 7 - DUPLICATE PRODUCT ID TEST
         System.out.println("\n========== DAY 7: DUPLICATE PRODUCT ID TEST ==========");
-        Product p3 = new Product(101, "Jordan", "Nike", 8999.0, "Casual");
+        Product p3 = new Product(101, "Jordan", "Nike", 8999.0, "Casual", 10);
         productService.addProduct(p3);
         System.out.println("Total products after duplicate attempt: "
                 + productService.getAllProducts().size());
@@ -207,6 +207,114 @@ public class Main {
         }
 
         System.out.println("Total saved orders: " + orderService.getAllOrders().size());
-    }
+        System.out.println("Order Status: " + savedOrder.getStatus());
+
+        System.out.println("\n--- Confirm Order Test ---");
+
+        boolean isConfirmed = orderService.confirmOrder(501);
+        System.out.println("Confirmation Result: " + isConfirmed);
+        System.out.println("Updated Order Status: " + savedOrder.getStatus());
+
+        boolean invalidOrder = orderService.confirmOrder(999);
+        System.out.println("Confirmation Result: " + invalidOrder);
         
+        System.out.println("\n--- Duplicate Confirmation Test ---");
+        boolean secondConfirmation = orderService.confirmOrder(501);
+        System.out.println("Confirmation Result: " + secondConfirmation);
+        System.out.println("Order Status: " + savedOrder.getStatus());
+        
+        System.out.println("\n--- Cancel Order Test ---");
+        boolean cancellation = orderService.cancelOrder(501);
+        System.out.println("Cancellation Result: " + cancellation);
+        System.out.println("Updated Order Status: " + savedOrder.getStatus());
+        
+        System.out.println("\n--- Duplicate Cancellation Test ---");
+        boolean secondCancellation = orderService.cancelOrder(501);
+        System.out.println("Cancellation Result: " + secondCancellation);
+        System.out.println("Order Status: " + savedOrder.getStatus());
+        
+        System.out.println("\n--- Stock Validation Tests ---");
+
+        ShoppingCart stockTestCart = new ShoppingCart();
+
+        // Test 1: Available stock
+        stockTestCart.addToCart(p1, 3);
+
+        // Test 2: Add exact available stock
+        Product testProduct = new Product(201, "Test Shoe", "Puma", 4000, "Running", 5);
+        stockTestCart.addToCart(testProduct, 5);
+
+        // Test 3: Insufficient stock
+        Product testProduct2 = new Product(202, "Test Shoe 2", "Puma", 4000, "Running", 5);
+        stockTestCart.addToCart(testProduct2, 6);
+
+        // Test 4: Existing cart quantity merge exceeds stock
+        Product testProduct3 = new Product(203, "Test Shoe 3", "Puma", 4000, "Running", 10);
+        stockTestCart.addToCart(testProduct3, 7);
+        stockTestCart.addToCart(testProduct3, 4);
+        
+        System.out.println("\n--- Increase Quantity Stock Test ---");
+
+     // Product 201: stock 5, cart quantity already 5
+        stockTestCart.increaseQuantity(201);
+
+     // Product 203: stock 10, cart quantity currently 7
+	     stockTestCart.increaseQuantity(203);
+	     stockTestCart.increaseQuantity(203);
+	     stockTestCart.increaseQuantity(203);
+	     stockTestCart.increaseQuantity(203);
+	     
+	     System.out.println("\n--- Checkout Stock Deduction Test ---");
+	     Product checkoutProduct = new Product(301, "Test Checkout Shoe", "Nike", 5000, "Running", 10);
+	     ShoppingCart checkoutCart = new ShoppingCart();
+	     OrderService checkoutOrderService = new OrderService();
+	     checkoutCart.addToCart(checkoutProduct, 3);
+	     System.out.println("Stock Before Order: " + checkoutProduct.getStockQuantity());
+	     checkoutOrderService.placeOrder(701, 102, checkoutCart);
+	     System.out.println("Stock After Order: " + checkoutProduct.getStockQuantity());
+	     
+	     System.out.println("\n--- Stock Revalidation Test ---");
+	     Product raceProduct = new Product(302, "Race Test Shoe", "Puma", 3000, "Running", 5);
+	     ShoppingCart raceCart = new ShoppingCart();
+	     OrderService raceOrderService = new OrderService();
+	     raceCart.addToCart(raceProduct, 4);
+	     // Simulate stock changing after cart addition
+	     raceProduct.setStockQuantity(2);
+	     System.out.println("Stock Before Checkout: " + raceProduct.getStockQuantity());
+	     raceOrderService.placeOrder(702, 102, raceCart);
+	     System.out.println("Stock After Checkout: " + raceProduct.getStockQuantity());
+	     System.out.println("Cart Empty: " + raceCart.isEmpty());
+	     System.out.println("Saved Orders: " + raceOrderService.getAllOrders().size());
+	     
+	     System.out.println("\n--- Duplicate Order ID Test ---");
+	     OrderService dupService = new OrderService();
+	     // First order
+	     Product first = new Product(303, "First Test", "Nike", 1000, "Running", 5);
+	     ShoppingCart firstCart = new ShoppingCart();
+	     firstCart.addToCart(first, 1);
+	     dupService.placeOrder(703, 102, firstCart);
+	     // Second order with same ID
+	     Product second = new Product(304, "Second Test", "Puma", 1000, "Running", 8);
+	     ShoppingCart secondCart = new ShoppingCart();
+	     secondCart.addToCart(second, 2);
+	     System.out.println("Second Product Stock Before: " + second.getStockQuantity());
+	     dupService.placeOrder(703, 102, secondCart);
+	     System.out.println("Second Product Stock After: " + second.getStockQuantity());
+	     System.out.println("Second Cart Empty: " + secondCart.isEmpty());
+	     System.out.println("Saved Orders: " + dupService.getAllOrders().size());
+	     
+	     System.out.println("\n--- Cancellation Stock Restore Test ---");
+	     Product cancelProduct = new Product(305, "Cancel Test Shoe", "Adidas", 4000, "Running", 10);
+	     ShoppingCart cancelCart = new ShoppingCart();
+	     OrderService cancelService = new OrderService();
+	     cancelCart.addToCart(cancelProduct, 3);
+	     System.out.println("Stock Before Order: " + cancelProduct.getStockQuantity());
+	     cancelService.placeOrder(704, 102, cancelCart);
+	     System.out.println("Stock After Order: " + cancelProduct.getStockQuantity());
+	     cancelService.cancelOrder(704);
+	     System.out.println("Stock After Cancellation: " + cancelProduct.getStockQuantity());
+	     // Try cancelling again
+	     cancelService.cancelOrder(704);
+	     System.out.println("Stock After Second Cancellation: " + cancelProduct.getStockQuantity());
+        }
 }

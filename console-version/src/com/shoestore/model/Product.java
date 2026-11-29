@@ -6,19 +6,20 @@ public class Product {
 	private String brand ;
 	private double price;
 	private String category;
+	private int stockQuantity;
 
 	
 	public Product() {
     }
 	
-	public Product(int productId, String name, String brand, double price,String category) {
-		this.productId = productId;
-        this.name = name;
-        this.brand = brand;
-        this.price = price;
-        this.category = category;
+	public Product(int productId, String name, String brand, double price, String category, int stockQuantity) {
+	    this.productId = productId;
+	    this.name = name;
+	    this.brand = brand;
+	    this.price = price;
+	    this.category = category;
+	    this.stockQuantity = stockQuantity;
 	}
-
 	public int getProductId() {
 		return productId;
 	}
@@ -57,6 +58,12 @@ public class Product {
 
 	public void setCategory(String category) {
 		this.category = category;
+	}
+	public int getStockQuantity() {
+	    return stockQuantity;
+	}
+	public void setStockQuantity(int stockQuantity) {
+	    this.stockQuantity = stockQuantity;
 	}
 	
 }

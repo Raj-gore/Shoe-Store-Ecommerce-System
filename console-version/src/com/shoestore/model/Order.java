@@ -10,6 +10,7 @@ public class Order {
         this.orderId = orderId;
         this.customerId = customerId;
         this.orderItems = orderItems;
+        this.status = OrderStatus.PENDING;
     }
     public int getOrderId() {
         return orderId;
@@ -27,5 +28,12 @@ public class Order {
         }
 
         return total;
+    }
+    private OrderStatus status;
+    public OrderStatus getStatus() {
+        return status;
+    }
+    public void setStatus(OrderStatus status) {
+        this.status = status;
     }
 }
