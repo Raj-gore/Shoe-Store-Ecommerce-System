@@ -92,3 +92,21 @@ button {
 button:hover {
     background-color: #444;
 }
+/* Cart */
+.cart {
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#cart-count {
+    background-color: orange;
+    color: black;
+    padding: 4px 9px;
+    border-radius: 50%;
+    margin-left: 5px;
+}
+
+#cart-items button {
+    margin-left: 15px;
+}

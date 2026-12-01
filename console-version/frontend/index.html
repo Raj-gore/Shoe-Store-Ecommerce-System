@@ -14,6 +14,9 @@
             <li>About</li>
             <li>Contact</li>
         </ul>
+        <div class="cart">
+    	Cart: <span id="cart-count">0</span>
+</div>
     </nav>
 
     <section class="hero">
@@ -29,26 +32,33 @@
             <div class="product-card">
                 <h3>Nike Air Max</h3>
                 <p>Brand: Nike</p>
-                <p>Price: ₹5999</p>
-                <button>Add to Cart</button>
-            </div>
+                <p>Price: ₹5999</p>  
+				<button data-product="Nike Air Max" data-price="5999">Add to Cart</button> 
+		        </div>
 
             <div class="product-card">
                 <h3>Ultraboost</h3>
                 <p>Brand: Adidas</p>
                 <p>Price: ₹7999</p>
-                <button>Add to Cart</button>
+             	<button data-product="Ultraboost" data-price="7999">Add to Cart</button>
+
             </div>
 
             <div class="product-card">
                 <h3>Classic Leather</h3>
                 <p>Brand: Puma</p>
                 <p>Price: ₹3499</p>
-                <button>Add to Cart</button>
+                <button data-product="Classic Leather" data-price="3499">Add to Cart</button>
             </div>
 
         </div>
+	<section class="cart-section">
+    	<h2>Shopping Cart</h2>
+    	<div id="cart-items"></div>
+    	<button id="clear-cart">Clear Cart</button>
+    	<p id="cart-total">Total Items: 0</p>
+	</section>
     </section>
-
+<script src="script.js"></script>
 </body>
 </html>

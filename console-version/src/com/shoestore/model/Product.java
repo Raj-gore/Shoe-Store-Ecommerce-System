@@ -1,69 +1,92 @@
 package com.shoestore.model;
 
-public class Product {
-	private int  productId ;
-	private String name ;
-	private String brand ;
-	private double price;
-	private String category;
-	private int stockQuantity;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Column;
 
-	
-	public Product() {
+@Entity
+@Table(name = "products")
+public class Product {
+
+    @Id
+    @Column(name = "product_id")
+    private int productId;
+
+    @Column(name = "product_name")
+    private String name;
+
+    @Column(name = "brand")
+    private String brand;
+
+    @Column(name = "price")
+    private double price;
+
+    @Column(name = "category")
+    private String category;
+
+    @Column(name = "stock")
+    private int stockQuantity;
+
+    public Product() {
     }
-	
-	public Product(int productId, String name, String brand, double price, String category, int stockQuantity) {
-	    this.productId = productId;
-	    this.name = name;
-	    this.brand = brand;
-	    this.price = price;
-	    this.category = category;
-	    this.stockQuantity = stockQuantity;
-	}
+
+    public Product(int productId, String name, String brand, double price, String category, int stockQuantity) {
+        this.productId = productId;
+        this.name = name;
+        this.brand = brand;
+        this.price = price;
+        this.category = category;
+        this.stockQuantity = stockQuantity;
+    }
+
 	public int getProductId() {
 		return productId;
-	}
-
-	public void setProductId(int productId) {
-		this.productId = productId;
 	}
 
 	public String getName() {
 		return name;
 	}
 
-	public void setName(String name) {
-		this.name = name;
-	}
-
 	public String getBrand() {
 		return brand;
-	}
-
-	public void setBrand(String brand) {
-		this.brand = brand;
 	}
 
 	public double getPrice() {
 		return price;
 	}
 
-	public void setPrice(double price) {
-		this.price = price;
-	}
-
 	public String getCategory() {
 		return category;
+	}
+
+	public int getStockQuantity() {
+		return stockQuantity;
+	}
+
+	public void setProductId(int productId) {
+		this.productId = productId;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setBrand(String brand) {
+		this.brand = brand;
+	}
+
+	public void setPrice(double price) {
+		this.price = price;
 	}
 
 	public void setCategory(String category) {
 		this.category = category;
 	}
-	public int getStockQuantity() {
-	    return stockQuantity;
-	}
+
 	public void setStockQuantity(int stockQuantity) {
-	    this.stockQuantity = stockQuantity;
+		this.stockQuantity = stockQuantity;
 	}
-	
+
+
 }
