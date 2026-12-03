@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shoe Store | Step Into Style</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2 class="logo">SHOE STORE</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="cart">
+    		<span class="cart-icon">🛒</span>
+    		<span>Cart</span>
+    		<span id="cart-count">0</span>
+		</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Step Into Style</h1>
+        <p>Find the perfect shoes for every occasion.</p>
+        <a href="#products" class="shop-btn">Shop Now</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+
+        <h2>Our Products</h2>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search shoes by name or brand..."
+            >
+            <button id="search-button">Search</button>
+            <button id="reset-search">Reset</button>
+        </div>
+
+        <!-- Products loaded dynamically from backend -->
+        <div class="product-container" id="product-container">
+            <p>Loading products...</p>
+        </div>
+
+    </section>
+
+    <!-- Shopping Cart -->
+    <section class="cart-section" id="cart">
+
+        <h2>Shopping Cart</h2>
+
+        <div id="cart-items">
+            <p>Your cart is empty 🛒</p>
+        </div>
+
+        <button id="clear-cart">Clear Cart</button>
+
+        <p id="cart-total">Total Items: 0 | Total Price: ₹0</p>
+
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section" id="checkout">
+
+        <h2>Checkout</h2>
+
+        <input
+            type="text"
+            id="customer-name"
+            placeholder="Enter your name"
+        >
+
+        <input
+            type="email"
+            id="customer-email"
+            placeholder="Enter your email"
+        >
+
+        <button id="place-order">Place Order</button>
+
+    </section>
+
+	<!-- About Section -->
+	<section class="about-section" id="about">
+    <h2>About Shoe Store</h2>
+    <p>
+        Welcome to Shoe Store! We offer stylish and comfortable shoes
+        from popular brands like Nike, Adidas and Converse.
+        Our goal is to help you find the perfect shoes for every occasion.
+    </p>
+	</section>
+    <script src="script.js"></script>
+    
+    <!-- Contact Section -->
+	<section class="contact-section" id="contact">
+    	<h2>Contact Us</h2>
+    	<p>Have questions? Get in touch with us.</p>
+    	<p>Email: support@shoestore.com</p>
+	</section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2026 Shoe Store. All Rights Reserved.</p>
+    </footer>
+	
+
+</body>
+</html>

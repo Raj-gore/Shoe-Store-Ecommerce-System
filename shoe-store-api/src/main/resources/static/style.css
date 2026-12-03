@@ -1,0 +1,457 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fb;
+    color: #222;
+    line-height: 1.6;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+/* =====================================
+   2. NAVIGATION BAR
+===================================== */
+
+nav {
+    background-color: #111827;
+    color: white;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+nav h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #f97316;
+}
+
+/* Cart Navigation */
+
+.cart {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.cart-icon {
+    font-size: 23px;
+}
+
+#cart-count {
+    background-color: #f97316;
+    color: white;
+    min-width: 23px;
+    height: 23px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 12px;
+    padding: 3px;
+}
+
+/* =====================================
+   3. HERO SECTION
+===================================== */
+
+.hero {
+    background: linear-gradient(120deg, #111827, #374151);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #d1d5db;
+    margin-bottom: 28px;
+}
+
+.shop-btn {
+    display: inline-block;
+    background-color: #f97316;
+    color: white;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.shop-btn:hover {
+    background-color: #ea580c;
+}
+
+/* =====================================
+   4. PRODUCTS SECTION
+===================================== */
+
+.products {
+    padding: 65px 6%;
+    text-align: center;
+}
+
+.products h2,
+.cart-section h2,
+.checkout-section h2,
+.about-section h2,
+.contact-section h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #111827;
+}
+
+/* =====================================
+   5. SEARCH BAR
+===================================== */
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 auto 45px;
+}
+
+.search-container input {
+    width: 320px;
+    max-width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-container input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+/* =====================================
+   6. PRODUCT CONTAINER
+===================================== */
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 8px 20px;
+}
+
+/* =====================================
+   7. PRODUCT CARDS
+===================================== */
+
+.product-card {
+    background-color: white;
+    width: 100%;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: #f8f9fb;
+}
+
+.product-card h3 {
+    margin-top: 15px;
+    font-size: 19px;
+    color: #111827;
+}
+
+.product-card p {
+    color: #666;
+    margin: 7px 0;
+    font-size: 15px;
+}
+
+.product-card button {
+    width: 100%;
+    margin-top: 14px;
+}
+
+/* =====================================
+   8. COMMON BUTTONS
+===================================== */
+
+button {
+    background-color: #f97316;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #ea580c;
+}
+
+/* =====================================
+   9. SHOPPING CART SECTION
+===================================== */
+
+.cart-section {
+    padding: 60px 20px;
+    margin: 30px auto;
+    text-align: center;
+    background-color: white;
+}
+
+#cart-items {
+    max-width: 750px;
+    margin: 0 auto 25px;
+    padding: 20px;
+    background-color: #f8f9fb;
+    border-radius: 10px;
+}
+
+#cart-items p {
+    margin: 12px 0;
+    color: #444;
+}
+
+#cart-items button {
+    margin: 5px;
+}
+
+#cart-total {
+    margin: 20px 0;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    color: #111827;
+}
+
+#clear-cart {
+    margin-top: 10px;
+}
+
+/* =====================================
+   10. CHECKOUT SECTION
+===================================== */
+
+.checkout-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f1f5f9;
+}
+
+.checkout-section input {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.checkout-section input:focus {
+    border-color: #f97316;
+}
+
+.checkout-section button {
+    margin-top: 12px;
+}
+
+/* =====================================
+   11. ABOUT SECTION
+===================================== */
+
+.about-section {
+    padding: 65px 20px;
+    text-align: center;
+    background-color: white;
+}
+
+.about-section h2 {
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   12. CONTACT SECTION
+===================================== */
+
+.contact-section {
+    padding: 65px 20px;
+    text-align: center;
+    background-color: #f1f5f9;
+}
+
+.contact-section h2 {
+    margin-bottom: 20px;
+}
+
+.contact-section p {
+    max-width: 750px;
+    margin: 8px auto;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   13. FOOTER
+===================================== */
+
+footer {
+    background-color: #111827;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+/* =====================================
+   14. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .products {
+        padding: 45px 18px;
+    }
+
+    .product-container {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+    }
+}
+
+@media (max-width: 480px) {
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .products h2,
+    .cart-section h2,
+    .checkout-section h2,
+    .about-section h2,
+    .contact-section h2 {
+        font-size: 25px;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    .search-container input {
+        width: 100%;
+    }
+
+    .product-container {
+        grid-template-columns: minmax(0, 280px);
+    }
+}
