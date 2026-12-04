@@ -11,6 +11,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 20px;
 }
 
 body {
@@ -18,11 +19,27 @@ body {
     background-color: #f8f9fb;
     color: #222;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 button,
-input {
+input,
+select {
     font-family: inherit;
+}
+
+button,
+a,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 3px;
 }
 
 /* =====================================
@@ -71,6 +88,7 @@ nav ul li a:hover {
     align-items: center;
     gap: 8px;
     color: white;
+    text-decoration: none;
     font-size: 16px;
     font-weight: bold;
 }
@@ -162,19 +180,24 @@ nav ul li a:hover {
     margin: 0 auto 45px;
 }
 
+.search-container label {
+    font-weight: bold;
+}
+
 .search-container input {
     width: 320px;
     max-width: 100%;
     padding: 12px 15px;
     border: 1px solid #d1d5db;
     border-radius: 6px;
-    outline: none;
     font-size: 15px;
 }
 
-.search-container input:focus {
+.search-container input:focus,
+.checkout-section input:focus {
     border-color: #f97316;
     box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+    outline: none;
 }
 
 /* =====================================
@@ -199,6 +222,7 @@ nav ul li a:hover {
 .product-card {
     background-color: white;
     width: 100%;
+    min-width: 0;
     padding: 18px;
     border-radius: 12px;
     border: 1px solid #eeeeee;
@@ -232,6 +256,23 @@ nav ul li a:hover {
     font-size: 15px;
 }
 
+.product-card label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.product-card select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 14px;
+}
+
 .product-card button {
     width: 100%;
     margin-top: 14px;
@@ -257,6 +298,16 @@ button:hover {
     background-color: #ea580c;
 }
 
+button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+button:disabled:hover {
+    background-color: #9ca3af;
+}
+
 /* =====================================
    9. SHOPPING CART SECTION
 ===================================== */
@@ -274,6 +325,7 @@ button:hover {
     padding: 20px;
     background-color: #f8f9fb;
     border-radius: 10px;
+    overflow-wrap: anywhere;
 }
 
 #cart-items p {
@@ -307,20 +359,21 @@ button:hover {
     background-color: #f1f5f9;
 }
 
+.checkout-section label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
 .checkout-section input {
     display: block;
     width: 320px;
     max-width: 100%;
-    margin: 12px auto;
+    margin: 8px auto 12px;
     padding: 13px;
     border: 1px solid #d1d5db;
     border-radius: 6px;
     font-size: 15px;
-    outline: none;
-}
-
-.checkout-section input:focus {
-    border-color: #f97316;
 }
 
 .checkout-section button {
@@ -384,7 +437,7 @@ footer {
 }
 
 /* =====================================
-   14. RESPONSIVE DESIGN
+   14. TABLET RESPONSIVE DESIGN
 ===================================== */
 
 @media (max-width: 768px) {
@@ -392,6 +445,7 @@ footer {
     nav {
         flex-direction: column;
         padding: 18px;
+        gap: 16px;
     }
 
     nav ul {
@@ -414,10 +468,28 @@ footer {
 
     .product-container {
         grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+        gap: 20px;
+    }
+
+    .cart-section,
+    .checkout-section {
+        padding: 45px 18px;
     }
 }
 
+/* =====================================
+   15. MOBILE RESPONSIVE DESIGN
+===================================== */
+
 @media (max-width: 480px) {
+
+    nav {
+        padding: 16px 12px;
+    }
+
+    nav h2 {
+        font-size: 22px;
+    }
 
     nav ul {
         gap: 12px;
@@ -425,6 +497,14 @@ footer {
 
     nav ul li a {
         font-size: 13px;
+    }
+
+    .cart {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 55px 15px;
     }
 
     .hero h1 {
@@ -445,13 +525,55 @@ footer {
 
     .search-container {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-container label {
+        text-align: left;
     }
 
     .search-container input {
         width: 100%;
     }
 
+    .search-container button {
+        width: 100%;
+    }
+
     .product-container {
-        grid-template-columns: minmax(0, 280px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 8px 0;
+    }
+
+    .product-card {
+        max-width: 100%;
+    }
+
+    .product-card img {
+        height: 190px;
+    }
+
+    .cart-section,
+    .checkout-section,
+    .about-section,
+    .contact-section {
+        padding: 40px 15px;
+    }
+
+    #cart-items {
+        padding: 12px;
+    }
+
+    #cart-total {
+        font-size: 16px;
+    }
+
+    .checkout-section input {
+        width: 100%;
+    }
+
+    footer {
+        padding: 20px 12px;
     }
 }

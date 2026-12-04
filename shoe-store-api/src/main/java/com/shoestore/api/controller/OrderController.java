@@ -1,5 +1,4 @@
 package com.shoestore.api.controller;
-
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.shoestore.api.model.Order;
 import com.shoestore.api.service.OrderService;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/orders")
@@ -34,5 +35,12 @@ public class OrderController {
     @GetMapping("/{id}")
     public Order getOrderById(@PathVariable int id) {
         return orderService.getOrderById(id);
+    }
+    @PutMapping("/{id}/status")
+    public Order updateOrderStatus(
+            @PathVariable int id,
+            @RequestParam String status) {
+
+        return orderService.updateOrderStatus(id, status);
     }
 }

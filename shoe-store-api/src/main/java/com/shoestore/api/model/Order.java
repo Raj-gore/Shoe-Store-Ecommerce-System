@@ -10,7 +10,8 @@ import jakarta.persistence.CascadeType;
 import java.util.List;
 import java.util.ArrayList;
 import jakarta.persistence.Table;
-
+import java.math.BigDecimal;
+import jakarta.persistence.Column;
 @Entity
 @Table(name = "customer_orders")
 public class Order {
@@ -31,7 +32,8 @@ public class Order {
 
     private String customerName;
     private String email;
-    private double totalAmount;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal totalAmount;
     private String orderStatus;
 
     public int getId() {
@@ -58,11 +60,11 @@ public class Order {
         this.email = email;
     }
 
-    public double getTotalAmount() {
+    public BigDecimal getTotalAmount() {
         return totalAmount;
     }
 
-    public void setTotalAmount(double totalAmount) {
+    public void setTotalAmount(BigDecimal totalAmount) {
         this.totalAmount = totalAmount;
     }
 

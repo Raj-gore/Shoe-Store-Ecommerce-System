@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.math.BigDecimal;
+import jakarta.persistence.Column;
 
 @Entity
 public class OrderItem {
@@ -16,8 +18,10 @@ public class OrderItem {
 
     private int productId;
     private String productName;
-    private double price;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal price;
     private int quantity;
+    private int variantId;
 
     @JsonIgnore
     @ManyToOne
@@ -47,14 +51,13 @@ public class OrderItem {
         this.productName = productName;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
-
     public int getQuantity() {
         return quantity;
     }
@@ -69,5 +72,12 @@ public class OrderItem {
 
     public void setOrder(Order order) {
         this.order = order;
+    }
+    public int getVariantId() {
+        return variantId;
+    }
+
+    public void setVariantId(int variantId) {
+        this.variantId = variantId;
     }
 }
