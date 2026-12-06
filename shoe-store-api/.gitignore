@@ -31,13 +31,3 @@ build/
 
 ### VS Code ###
 .vscode/
-
-### Local configuration and secrets ###
-.env
-.env.*
-application-local.properties
-application-dev.properties
-
-### Logs ###
-*.log
-logs/

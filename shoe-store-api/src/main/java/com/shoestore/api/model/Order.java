@@ -12,6 +12,10 @@ import java.util.ArrayList;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+import com.shoestore.api.model.User;
+
 @Entity
 @Table(name = "customer_orders")
 public class Order {
@@ -35,6 +39,18 @@ public class Order {
     @Column(precision = 10, scale = 2)
     private BigDecimal totalAmount;
     private String orderStatus;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = true)
+    private User user;
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 
     public int getId() {
         return id;

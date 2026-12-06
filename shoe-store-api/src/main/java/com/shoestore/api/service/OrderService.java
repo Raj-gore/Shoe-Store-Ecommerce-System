@@ -1,10 +1,12 @@
 
 package com.shoestore.api.service;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,53 +17,54 @@ import com.shoestore.api.model.Order;
 import com.shoestore.api.model.OrderItem;
 import com.shoestore.api.model.Product;
 import com.shoestore.api.model.ProductVariant;
+import com.shoestore.api.model.User;
 import com.shoestore.api.repository.OrderRepository;
 import com.shoestore.api.repository.ProductRepository;
 import com.shoestore.api.repository.ProductVariantRepository;
-import java.math.BigDecimal;
+import com.shoestore.api.repository.UserRepository;
 
 @Service
 public class OrderService {
-	
-	
+
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
     private final ProductVariantRepository variantRepository;
+    private final UserRepository userRepository;
 
     public OrderService(
             OrderRepository orderRepository,
             ProductRepository productRepository,
-            ProductVariantRepository variantRepository) {
+            ProductVariantRepository variantRepository,
+            UserRepository userRepository) {
+
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
         this.variantRepository = variantRepository;
+        this.userRepository = userRepository;
     }
 
     // Place a new order and reduce stock
     @Transactional
     public Order placeOrder(Order order) {
-    	if (order == null) {
-    	    throw new BadRequestException("Order cannot be empty");
-    	}
 
-        if (order.getCustomerName() == null
-                || order.getCustomerName().trim().isEmpty()) {
-            throw new BadRequestException("Customer name is required");
+        if (order == null) {
+            throw new BadRequestException("Order cannot be empty");
         }
 
-        if (order.getEmail() == null
-                || order.getEmail().trim().isEmpty()) {
-            throw new BadRequestException("Email is required");
-        }
+        // Get the currently logged-in customer's email
+        String loggedInEmail = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
 
-        String email = order.getEmail().trim();
+        User user = userRepository.findByEmail(loggedInEmail)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Logged-in user not found"));
 
-        if (!email.matches(
-                "^[A-Za-z0-9+_.-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$")) {
-            throw new BadRequestException("Please enter a valid email");
-        }
-
-        order.setEmail(email);
+        // Set customer details from the authenticated account
+        order.setUser(user);
+        order.setCustomerName(user.getName());
+        order.setEmail(user.getEmail());
 
         if (order.getItems() == null || order.getItems().isEmpty()) {
             throw new BadRequestException("Cart cannot be empty");
@@ -71,10 +74,11 @@ public class OrderService {
         Set<Integer> selectedVariantIds = new HashSet<>();
 
         for (OrderItem item : order.getItems()) {
-        	
-        	if (item == null) {
+
+            if (item == null) {
                 throw new BadRequestException("Order item cannot be empty");
             }
+
             if (item.getQuantity() <= 0) {
                 throw new BadRequestException(
                         "Quantity must be greater than zero");
@@ -92,7 +96,8 @@ public class OrderService {
 
             Product product = productRepository.findById(item.getProductId())
                     .orElseThrow(() -> new ResourceNotFoundException(
-                            "Product not found with ID: " + item.getProductId()));
+                            "Product not found with ID: "
+                                    + item.getProductId()));
 
             ProductVariant variant = variantRepository.findById(
                     item.getVariantId())
@@ -138,9 +143,35 @@ public class OrderService {
     public List<Order> getAllOrders() {
         return orderRepository.findAll();
     }
+ // Get orders of the logged-in customer
+    public List<Order> getMyOrders() {
+
+        String email = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        return orderRepository.findByUserEmail(email);
+    }
+
+    // Get a specific order belonging to the logged-in customer
+    public Order getMyOrderById(int id) {
+
+        validateOrderId(id);
+
+        String email = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        return orderRepository.findByIdAndUserEmail(id, email)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Order not found with ID: " + id));
+    }
 
     // Get order by ID
     public Order getOrderById(int id) {
+
         validateOrderId(id);
 
         return orderRepository.findById(id)
@@ -221,9 +252,12 @@ public class OrderService {
 
         return orderRepository.save(order);
     }
+
     private void validateOrderId(int id) {
         if (id <= 0) {
-            throw new BadRequestException("Order ID must be greater than zero");
+            throw new BadRequestException(
+                    "Order ID must be greater than zero");
         }
     }
+
 }

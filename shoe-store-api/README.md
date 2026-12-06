@@ -66,21 +66,21 @@ shoe-store-api/
 │   └── application.properties
 └── pom.xml
 ```
+
 ## Setup Instructions
 
 1. Clone this repository.
-2. Open the `shoe-store-api` folder in Eclipse or another Java IDE.
-3. Create a MySQL database named `shoe_store_db`.
-4. Set the following environment variables before running the application:
+2. Open the project in Eclipse or another Java IDE.
+3. Configure MySQL database connection in `application.properties`.
+4. Create the database named `shoe_store_db`.
+5. Update your MySQL username and password.
+6. Run the Spring Boot application.
+7. Open the frontend in your browser:
 
-   - `DB_URL` = `jdbc:mysql://localhost:3306/shoe_store_db`
-   - `DB_USERNAME` = your MySQL username
-   - `DB_PASSWORD` = your MySQL password
+```text
+http://localhost:8080/index.html
+```
 
-5. Run the application using Maven Wrapper:
-
-   ```cmd
-   mvnw.cmd spring-boot:run
 ## API Endpoints
 
 | Method | Endpoint | Description |

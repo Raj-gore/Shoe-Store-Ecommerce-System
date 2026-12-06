@@ -1,17 +1,14 @@
+
 package com.shoestore.api.controller;
+
 import java.util.List;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.web.bind.annotation.*;
 
 import com.shoestore.api.model.Order;
 import com.shoestore.api.service.OrderService;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/orders")
@@ -23,24 +20,42 @@ public class OrderController {
         this.orderService = orderService;
     }
 
+    // CUSTOMER: Place an order
     @PostMapping
     public Order placeOrder(@RequestBody Order order) {
         return orderService.placeOrder(order);
     }
 
+    // ADMIN: Get all orders
     @GetMapping
     public List<Order> getAllOrders() {
         return orderService.getAllOrders();
     }
+
+    // ADMIN: Get any order; CUSTOMER: Get only their own order
     @GetMapping("/{id}")
-    public Order getOrderById(@PathVariable int id) {
-        return orderService.getOrderById(id);
+    public Order getOrderById(
+            @PathVariable int id,
+            Authentication authentication) {
+
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch("ROLE_ADMIN"::equals);
+
+        if (isAdmin) {
+            return orderService.getOrderById(id);
+        }
+
+        return orderService.getMyOrderById(id);
     }
+
+    // ADMIN: Update order status
     @PutMapping("/{id}/status")
     public Order updateOrderStatus(
             @PathVariable int id,
-            @RequestParam String status) {
+            @RequestBody UpdateOrderStatusRequest request) {
 
-        return orderService.updateOrderStatus(id, status);
+        return orderService.updateOrderStatus(id, request.getStatus());
     }
 }
