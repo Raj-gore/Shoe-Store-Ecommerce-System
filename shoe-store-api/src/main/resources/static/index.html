@@ -5,7 +5,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description"
         content="Shop stylish and comfortable shoes from popular brands at Shoe Store.">
 
@@ -34,79 +33,255 @@
         </a>
     </nav>
 
+    <!-- Authentication Section -->
+    <section class="auth-section" id="authentication">
+
+        <h2>Account</h2>
+
+        <!-- Register Section -->
+        <div id="register-section">
+            <h3>Register</h3>
+
+            <input type="text" id="register-name"
+                placeholder="Enter your name">
+
+            <input type="email" id="register-email"
+                placeholder="Enter your email">
+
+            <input type="password" id="register-password"
+                placeholder="Enter your password">
+
+            <button type="button" id="register-button">
+                Register
+            </button>
+        </div>
+
+        <!-- Login Section -->
+        <div id="login-section">
+            <h3>Login</h3>
+
+            <input type="email" id="login-email"
+                placeholder="Enter your email">
+
+            <input type="password" id="login-password"
+                placeholder="Enter your password">
+
+            <button type="button" id="login-button">
+                Login
+            </button>
+        </div>
+
+        <!-- Logged-in User Section -->
+        <div id="user-section" hidden>
+
+            <p id="user-info"></p>
+
+            <button type="button"
+                id="admin-dashboard-button" hidden>
+                Admin Dashboard
+            </button>
+
+            <button type="button" id="my-orders-button">
+                My Orders
+            </button>
+
+            <button type="button" id="logout-button">
+                Logout
+            </button>
+
+        </div>
+
+        <p id="auth-message" role="status"></p>
+
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" hidden>
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="admin-actions">
+
+            <button type="button" id="show-add-product">
+                Add Product
+            </button>
+
+            <button type="button" id="show-manage-products">
+                Manage Products
+            </button>
+
+        </div>
+
+        <div id="admin-message" role="status"></div>
+
+        <!-- Add Product Section -->
+        <div id="add-product-section" hidden>
+
+            <h3>Add New Product</h3>
+
+            <form id="add-product-form">
+
+                <label for="product-name">Product Name</label>
+                <input type="text" id="product-name" required>
+
+                <label for="product-brand">Brand</label>
+                <input type="text" id="product-brand" required>
+
+                <label for="product-price">Price</label>
+                <input type="number" id="product-price"
+                    min="0.01" step="0.01" required>
+
+                <label for="product-image">Image URL</label>
+                <input type="url" id="product-image" required>
+
+                <h4>Shoe Sizes and Stock</h4>
+
+                <div id="variant-fields">
+
+                    <div class="variant-row">
+
+                        <label>Size</label>
+                        <input type="number"
+                            class="variant-size"
+                            min="1" max="20"
+                            value="7" required>
+
+                        <label>Stock</label>
+                        <input type="number"
+                            class="variant-stock"
+                            min="0" value="5" required>
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="add-variant-button">
+                    Add Another Size
+                </button>
+
+                <button type="submit">
+                    Save Product
+                </button>
+
+                <p id="add-product-message" role="status"></p>
+
+            </form>
+
+        </div>
+
+        <!-- Manage Products Section -->
+        <div id="manage-products-section" hidden>
+
+            <h3>Manage Products</h3>
+
+            <div id="admin-product-container">
+                <p>Products will appear here.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- My Orders Section -->
+    <section class="my-orders-section"
+        id="my-orders-section" hidden>
+
+        <h2>My Orders</h2>
+
+        <div id="my-orders-container">
+            <p>Your orders will appear here.</p>
+        </div>
+
+    </section>
+
     <!-- Hero Section -->
     <section class="hero" id="home">
+
         <h1>Step Into Style</h1>
+
         <p>Find the perfect shoes for every occasion.</p>
-        <a href="#products" class="shop-btn">Shop Now</a>
+
+        <a href="#products" class="shop-btn">
+            Shop Now
+        </a>
+
     </section>
 
     <!-- Products Section -->
     <section class="products" id="products">
+
         <h2>Our Products</h2>
 
         <!-- Search Bar -->
         <div class="search-container">
+
             <label for="search-input">Search Products</label>
 
-            <input
-                type="search"
-                id="search-input"
-                placeholder="Search shoes by name or brand..."
-            >
+            <input type="search" id="search-input"
+                placeholder="Search shoes by name or brand...">
 
-            <button type="button" id="search-button">Search</button>
-            <button type="button" id="reset-search">Reset</button>
+            <button type="button" id="search-button">
+                Search
+            </button>
+
+            <button type="button" id="reset-search">
+                Reset
+            </button>
+
         </div>
 
-        <!-- Products loaded dynamically from backend -->
+        <!-- Products loaded dynamically -->
         <div class="product-container" id="product-container">
             <p>Loading products...</p>
         </div>
+
     </section>
 
     <!-- Shopping Cart -->
     <section class="cart-section" id="cart">
+
         <h2>Shopping Cart</h2>
 
         <div id="cart-items">
             <p>Your cart is empty 🛒</p>
         </div>
 
-        <button type="button" id="clear-cart">Clear Cart</button>
+        <button type="button" id="clear-cart">
+            Clear Cart
+        </button>
 
         <p id="cart-total">
             Total Items: 0 | Total Price: ₹0
         </p>
+
     </section>
 
     <!-- Checkout Section -->
     <section class="checkout-section" id="checkout">
+
         <h2>Checkout</h2>
 
         <label for="customer-name">Your Name</label>
-        <input
-            type="text"
-            id="customer-name"
+
+        <input type="text" id="customer-name"
             placeholder="Enter your name"
-            autocomplete="name"
-            required
-        >
+            autocomplete="name" required>
 
         <label for="customer-email">Email Address</label>
-        <input
-            type="email"
-            id="customer-email"
-            placeholder="Enter your email"
-            autocomplete="email"
-            required
-        >
 
-        <button type="button" id="place-order">Place Order</button>
+        <input type="email" id="customer-email"
+            placeholder="Enter your email"
+            autocomplete="email" required>
+
+        <button type="button" id="place-order">
+            Place Order
+        </button>
+
     </section>
 
     <!-- About Section -->
     <section class="about-section" id="about">
+
         <h2>About Shoe Store</h2>
 
         <p>
@@ -114,18 +289,25 @@
             from popular brands like Nike, Adidas and Converse.
             Our goal is to help you find the perfect shoes for every occasion.
         </p>
+
     </section>
 
     <!-- Contact Section -->
     <section class="contact-section" id="contact">
+
         <h2>Contact Us</h2>
+
         <p>Have questions? Get in touch with us.</p>
+
         <p>Email: support@shoestore.com</p>
+
     </section>
 
     <!-- Footer -->
     <footer>
+
         <p>&copy; 2026 Shoe Store. All Rights Reserved.</p>
+
     </footer>
 
     <!-- JavaScript -->

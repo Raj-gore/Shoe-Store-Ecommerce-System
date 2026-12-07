@@ -17,7 +17,7 @@ public class ProductVariant {
     private int size;
 
     private int stockQuantity;
-
+    
     @JsonIgnore
     @ManyToOne
     private Product product;

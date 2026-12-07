@@ -21,6 +21,7 @@ import com.shoestore.api.repository.ProductVariantRepository;
 import com.shoestore.api.service.ProductVariantService;
 import com.shoestore.api.exception.BadRequestException;
 import com.shoestore.api.exception.ProductNotFoundException;
+import com.shoestore.api.repository.OrderItemRepository;
 
 @ExtendWith(MockitoExtension.class)
 class ProductVariantServiceTest {
@@ -30,7 +31,10 @@ class ProductVariantServiceTest {
 
     @Mock
     private ProductRepository productRepository;
-
+    
+    @Mock
+    private OrderItemRepository orderItemRepository;
+    
     @InjectMocks
     private ProductVariantService variantService;
 

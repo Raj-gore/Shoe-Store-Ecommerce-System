@@ -23,6 +23,7 @@ public class Product {
     private String brand;
     @Column(precision = 10, scale = 2)
     private BigDecimal price;
+    @Column(name = "image_url", length = 2048)
     private String imageUrl;
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
     private List<ProductVariant> variants = new ArrayList<>();

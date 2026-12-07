@@ -1,4 +1,3 @@
-
 package com.shoestore.api.service;
 
 import java.util.List;
@@ -12,20 +11,24 @@ import com.shoestore.api.repository.ProductVariantRepository;
 import com.shoestore.api.exception.BadRequestException;
 import com.shoestore.api.exception.ProductNotFoundException;
 import com.shoestore.api.exception.ResourceNotFoundException;
+import com.shoestore.api.repository.OrderItemRepository;
 
 @Service
 public class ProductVariantService {
 
     private final ProductVariantRepository variantRepository;
     private final ProductRepository productRepository;
-
+    private final OrderItemRepository orderItemRepository;
+    
     public ProductVariantService(
             ProductVariantRepository variantRepository,
-            ProductRepository productRepository) {
+            ProductRepository productRepository,
+            OrderItemRepository orderItemRepository) {
+
         this.variantRepository = variantRepository;
         this.productRepository = productRepository;
+        this.orderItemRepository = orderItemRepository;
     }
-
     // Add size variant for a product
     public ProductVariant addVariant(int productId, ProductVariant variant) {
 
@@ -77,9 +80,13 @@ public class ProductVariantService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Variant not found with ID: " + variantId));
 
+        if (orderItemRepository.existsByVariantId(variantId)) {
+            throw new BadRequestException(
+                    "Cannot delete variant because it is used in existing orders");
+        }
+
         variantRepository.delete(variant);
     }
-
     // Get variants by product ID
     public List<ProductVariant> getVariantsByProductId(int productId) {
 

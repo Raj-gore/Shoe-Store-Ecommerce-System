@@ -1,5 +1,6 @@
-
 package com.shoestore.api.config;
+
+import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,6 +13,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.shoestore.api.security.JwtAuthenticationFilter;
 import com.shoestore.api.security.JwtService;
@@ -32,10 +36,38 @@ public class SecurityConfig {
     }
 
     @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(List.of(
+                "http://localhost:5500",
+                "http://127.0.0.1:5500",
+                "http://localhost:5501",
+                "http://127.0.0.1:5501"
+        ));
+
+        configuration.setAllowedMethods(List.of(
+                "GET", "POST", "PUT", "DELETE", "OPTIONS"
+        ));
+
+        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowCredentials(false);
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
+    }
+
+    @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
 
         http
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
             .httpBasic(basic -> basic.disable())
             .formLogin(form -> form.disable())
@@ -51,33 +83,28 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
-
-                // Public endpoints
+            		.requestMatchers(
+            			    "/",
+            			    "/index.html",
+            			    "/style.css",
+            			    "/script.js",
+            			    "/favicon.ico"
+            			).permitAll()
                 .requestMatchers("/auth/**").permitAll()
                 .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/products/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/products/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/products/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/products/**").hasRole("ADMIN")
-                // Order permissions
-                .requestMatchers(HttpMethod.POST, "/orders")
-                    .hasRole("CUSTOMER")
-
-                .requestMatchers(HttpMethod.GET, "/orders")
-                    .hasRole("ADMIN")
-
+                .requestMatchers(HttpMethod.POST, "/orders").hasRole("CUSTOMER")
+                .requestMatchers(HttpMethod.GET, "/orders").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET, "/orders/*")
                     .hasAnyRole("ADMIN", "CUSTOMER")
-
-                .requestMatchers(HttpMethod.PUT, "/orders/*/status")
-                    .hasRole("ADMIN")
-
-                // Admin-only endpoints
+                .requestMatchers(HttpMethod.PUT, "/orders/*/status").hasRole("ADMIN")
                 .requestMatchers("/admin/**").hasRole("ADMIN")
-
-                // Other endpoints
                 .anyRequest().authenticated()
             )
+
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -85,5 +112,4 @@ public class SecurityConfig {
 
         return http.build();
     }
-
 }

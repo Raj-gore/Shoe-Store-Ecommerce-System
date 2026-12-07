@@ -22,13 +22,16 @@ import com.shoestore.api.exception.BadRequestException;
 import com.shoestore.api.exception.ProductNotFoundException;
 import com.shoestore.api.exception.BadRequestException;
 import com.shoestore.api.exception.BadRequestException;
+import com.shoestore.api.model.ProductVariant;
+import com.shoestore.api.repository.OrderItemRepository;
 
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest {
 
     @Mock
     private ProductRepository productRepository;
-
+    @Mock
+    private OrderItemRepository orderItemRepository;
     @InjectMocks
     private ProductService productService;
 
@@ -40,8 +43,13 @@ class ProductServiceTest {
         product.setName("Air Max");
         product.setBrand("Nike");
         product.setPrice(new BigDecimal("5999.00"));
-    }
 
+        ProductVariant variant = new ProductVariant();
+        variant.setSize(8);
+        variant.setStockQuantity(10);
+
+        product.getVariants().add(variant);
+    }
     @Test
     void addProduct_shouldSaveProduct_whenDataIsValid() {
 

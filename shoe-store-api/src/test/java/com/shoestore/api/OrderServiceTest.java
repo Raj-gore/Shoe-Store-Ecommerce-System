@@ -66,13 +66,11 @@ class OrderServiceTest {
     @BeforeEach
     void setUp() {
 
-        // Create test customer
         user = new User();
         user.setName("Raj");
         user.setEmail("raj@gmail.com");
         user.setRole("CUSTOMER");
 
-        // Mock logged-in customer
         SecurityContextHolder.getContext().setAuthentication(
                 new UsernamePasswordAuthenticationToken(
                         "raj@gmail.com",
@@ -84,14 +82,12 @@ class OrderServiceTest {
         when(userRepository.findByEmail("raj@gmail.com"))
                 .thenReturn(Optional.of(user));
 
-        // Create test product
         product = new Product();
         product.setId(1);
         product.setName("Air Max");
         product.setBrand("Nike");
         product.setPrice(new BigDecimal("5000"));
 
-        // Create test product variant
         variant = new ProductVariant();
         variant.setId(1);
         variant.setProduct(product);
@@ -131,7 +127,7 @@ class OrderServiceTest {
         when(productRepository.findById(1))
                 .thenReturn(Optional.of(product));
 
-        when(variantRepository.findById(1))
+        when(variantRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(variant));
 
         when(orderRepository.save(any(Order.class)))
@@ -161,7 +157,6 @@ class OrderServiceTest {
 
     @Test
     void placeOrder_nullOrder_throwsException() {
-
         assertThrows(BadRequestException.class,
                 () -> orderService.placeOrder(null));
     }
@@ -180,7 +175,6 @@ class OrderServiceTest {
     void placeOrder_nullItem_throwsException() {
 
         Order order = createOrder();
-
         order.setItems(new ArrayList<>());
         order.getItems().add(null);
 
@@ -223,7 +217,7 @@ class OrderServiceTest {
         when(productRepository.findById(1))
                 .thenReturn(Optional.of(product));
 
-        when(variantRepository.findById(1))
+        when(variantRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(variant));
 
         assertThrows(BadRequestException.class,
@@ -250,7 +244,7 @@ class OrderServiceTest {
         when(productRepository.findById(1))
                 .thenReturn(Optional.of(product));
 
-        when(variantRepository.findById(1))
+        when(variantRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class,
@@ -266,7 +260,7 @@ class OrderServiceTest {
         when(productRepository.findById(1))
                 .thenReturn(Optional.of(product));
 
-        when(variantRepository.findById(1))
+        when(variantRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(variant));
 
         assertThrows(BadRequestException.class,
@@ -283,7 +277,7 @@ class OrderServiceTest {
         when(productRepository.findById(1))
                 .thenReturn(Optional.of(product));
 
-        when(variantRepository.findById(1))
+        when(variantRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(variant));
 
         when(orderRepository.save(any(Order.class)))
@@ -302,19 +296,18 @@ class OrderServiceTest {
 
         List<Order> orders = List.of(createOrder());
 
-        when(orderRepository.findAll()).thenReturn(orders);
+        when(orderRepository.findAllWithItems()).thenReturn(orders);
 
         List<Order> result = orderService.getAllOrders();
 
         assertEquals(1, result.size());
-
-        verify(orderRepository).findAll();
+        verify(orderRepository).findAllWithItems();
     }
 
     @Test
     void getAllOrders_emptyList() {
 
-        when(orderRepository.findAll()).thenReturn(List.of());
+        when(orderRepository.findAllWithItems()).thenReturn(List.of());
 
         List<Order> result = orderService.getAllOrders();
 
@@ -329,7 +322,7 @@ class OrderServiceTest {
         Order order = createOrder();
         order.setId(1);
 
-        when(orderRepository.findById(1))
+        when(orderRepository.findByIdWithItems(1))
                 .thenReturn(Optional.of(order));
 
         Order result = orderService.getOrderById(1);
@@ -340,7 +333,7 @@ class OrderServiceTest {
     @Test
     void getOrderById_notFound() {
 
-        when(orderRepository.findById(99))
+        when(orderRepository.findByIdWithItems(99))
                 .thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class,
@@ -363,7 +356,7 @@ class OrderServiceTest {
         order.setId(1);
         order.setOrderStatus("CONFIRMED");
 
-        when(orderRepository.findById(1))
+        when(orderRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(order));
 
         when(orderRepository.save(any(Order.class)))
@@ -381,7 +374,7 @@ class OrderServiceTest {
         order.setId(1);
         order.setOrderStatus("SHIPPED");
 
-        when(orderRepository.findById(1))
+        when(orderRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(order));
 
         when(orderRepository.save(any(Order.class)))
@@ -399,7 +392,7 @@ class OrderServiceTest {
         order.setId(1);
         order.setOrderStatus("CONFIRMED");
 
-        when(orderRepository.findById(1))
+        when(orderRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(order));
 
         assertThrows(InvalidOrderStatusException.class,
@@ -413,7 +406,7 @@ class OrderServiceTest {
         order.setId(1);
         order.setOrderStatus("CONFIRMED");
 
-        when(orderRepository.findById(1))
+        when(orderRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(order));
 
         assertThrows(InvalidOrderStatusException.class,
@@ -427,10 +420,10 @@ class OrderServiceTest {
         order.setId(1);
         order.setOrderStatus("CONFIRMED");
 
-        when(orderRepository.findById(1))
+        when(orderRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(order));
 
-        when(variantRepository.findById(1))
+        when(variantRepository.findByIdForUpdate(1))
                 .thenReturn(Optional.of(variant));
 
         when(orderRepository.save(any(Order.class)))
@@ -442,5 +435,6 @@ class OrderServiceTest {
         assertEquals(12, variant.getStockQuantity());
 
         verify(variantRepository).save(variant);
+        verify(orderRepository).save(order);
     }
 }

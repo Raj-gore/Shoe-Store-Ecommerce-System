@@ -99,7 +99,8 @@ public class OrderService {
                             "Product not found with ID: "
                                     + item.getProductId()));
 
-            ProductVariant variant = variantRepository.findById(
+            // Lock the variant row while checking and updating stock
+            ProductVariant variant = variantRepository.findByIdForUpdate(
                     item.getVariantId())
                     .orElseThrow(() -> new ResourceNotFoundException(
                             "Product variant not found with ID: "
@@ -139,11 +140,11 @@ public class OrderService {
         return orderRepository.save(order);
     }
 
-    // Get all orders
     public List<Order> getAllOrders() {
-        return orderRepository.findAll();
+        return orderRepository.findAllWithItems();
     }
- // Get orders of the logged-in customer
+
+    // Get orders of the logged-in customer
     public List<Order> getMyOrders() {
 
         String email = SecurityContextHolder
@@ -169,21 +170,24 @@ public class OrderService {
                         "Order not found with ID: " + id));
     }
 
-    // Get order by ID
+ // Get order by ID
     public Order getOrderById(int id) {
 
         validateOrderId(id);
 
-        return orderRepository.findById(id)
+        return orderRepository.findByIdWithItems(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Order not found with ID: " + id));
     }
-
     // Update order status
     @Transactional
     public Order updateOrderStatus(int id, String status) {
 
-        Order order = getOrderById(id);
+        validateOrderId(id);
+
+        Order order = orderRepository.findByIdForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Order not found with ID: " + id));
 
         if (status == null || status.trim().isEmpty()) {
             throw new InvalidOrderStatusException(
@@ -235,7 +239,7 @@ public class OrderService {
                             "Cannot restore stock: invalid variant ID");
                 }
 
-                ProductVariant variant = variantRepository.findById(
+                ProductVariant variant = variantRepository.findByIdForUpdate(
                         item.getVariantId())
                         .orElseThrow(() -> new ResourceNotFoundException(
                                 "Product variant not found with ID: "
@@ -259,5 +263,4 @@ public class OrderService {
                     "Order ID must be greater than zero");
         }
     }
-
 }

@@ -20,7 +20,7 @@ public class UserService {
     }
 
     public User registerCustomer(String name, String email, String password) {
-        email = email == null ? null : email.trim().toLowerCase();
+    	email = email == null ? null : email.trim().toLowerCase();
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Name is required");
         }
@@ -47,8 +47,8 @@ public class UserService {
         return userRepository.save(user);
     }
     public User login(String email, String password) {
-
-        email = email == null ? null : email.trim().toLowerCase();
+    	
+    	email = email == null ? null : email.trim().toLowerCase();
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
                     new IllegalArgumentException("Invalid email or password"));
@@ -59,5 +59,5 @@ public class UserService {
 
         return user;
     }
-
+    
 }

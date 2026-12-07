@@ -58,4 +58,9 @@ public class OrderController {
 
         return orderService.updateOrderStatus(id, request.getStatus());
     }
+ // CUSTOMER: Get only logged-in customer's orders
+    @GetMapping("/my-orders")
+    public List<Order> getMyOrders() {
+        return orderService.getMyOrders();
+    }
 }
