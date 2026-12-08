@@ -25,7 +25,6 @@ replay_pid*
 
 # Spring Boot / Maven
 shoe-store-api/target/
-shoe-store-api/src/main/resources/application.properties
 # Eclipse
 .metadata/
 .settings/
