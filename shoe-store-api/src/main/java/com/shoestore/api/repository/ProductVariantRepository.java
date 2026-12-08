@@ -5,11 +5,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
-import jakarta.persistence.LockModeType;
 
 import com.shoestore.api.model.ProductVariant;
 
@@ -20,7 +17,7 @@ public interface ProductVariantRepository
 
     List<ProductVariant> findByProduct_Id(int productId);
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT pv FROM ProductVariant pv WHERE pv.id = :id")
+    @Query(value = "SELECT * FROM product_variant WHERE id = :id FOR UPDATE",
+           nativeQuery = true)
     Optional<ProductVariant> findByIdForUpdate(@Param("id") int id);
 }
