@@ -1,46 +1,52 @@
 # Shoe Store E-Commerce Management System
 
-A Java-based e-commerce application for managing shoes, products, inventory, users, and customer orders. The project uses Spring Boot REST APIs with JWT authentication and a simple HTML, CSS, and JavaScript frontend.
+A full-stack shoe store application built with Java and Spring Boot. Customers can browse shoes, manage a shopping cart, and place orders. Administrators can manage products, inventory, and customer orders.
+
+## Live Demo
+
+- **Live Website:** https://shoe-store-ecommerce-system.onrender.com
+- **GitHub Repository:** https://github.com/Raj-gore/Shoe-Store-Ecommerce-System
+
+> The application is hosted on Render's free instance. It may take a short time to respond after a period of inactivity.
 
 ## Features
 
-### 1. Authentication and Authorization
+### Authentication and Authorization
 - User registration and login
 - JWT-based authentication
 - Role-based access for Admin and Customer
 - Protected API endpoints
 
-### 2. Product Management
-- View available products
+### Product Management
+- View and search available products
 - Add and delete products (Admin)
 - Manage product variants and sizes
-- Search products
 
-### 3. Inventory Management
+### Inventory Management
 - Track stock for product variants
 - Reduce stock when an order is placed
 - Restore stock when an order is cancelled
-- Prevent invalid stock operations
+- Validate stock availability
 
-### 4. Shopping Cart
+### Shopping Cart
 - Add products to the cart
 - Remove products from the cart
 - View cart items and total amount
 
-### 5. Order Management
+### Order Management
 - Place customer orders
 - View personal orders
 - View and manage orders as Admin
 - Update order status
 - Handle order cancellation and stock restoration
 
-### 6. Frontend
+### Frontend
 - User registration and login
 - Product listing and search
-- Shopping cart
-- Order placement and My Orders
+- Shopping cart and order placement
+- My Orders page
 - Admin dashboard
-- Add and delete products
+- Product management
 
 ## Technologies Used
 
@@ -49,22 +55,23 @@ A Java-based e-commerce application for managing shoes, products, inventory, use
 | Language | Java 21 |
 | Backend | Spring Boot |
 | Security | Spring Security, JWT |
-| Database | MySQL |
+| Database | TiDB Cloud (MySQL-compatible) |
 | ORM | Spring Data JPA, Hibernate |
 | Frontend | HTML, CSS, JavaScript |
 | API Testing | Postman |
-| IDE | Eclipse |
 | Build Tool | Maven |
 | Version Control | Git, GitHub |
+| Deployment | Render, TiDB Cloud |
+| Containerization | Docker |
 
 ## Project Structure
 
 ```text
 Shoe-Store-Ecommerce-System/
-│
 ├── console-version/
-│
 └── shoe-store-api/
+    ├── Dockerfile
+    ├── pom.xml
     ├── src/
     │   ├── main/
     │   │   ├── java/com/shoestore/api/
@@ -75,78 +82,62 @@ Shoe-Store-Ecommerce-System/
     │   │   │   ├── repository/
     │   │   │   ├── security/
     │   │   │   └── service/
-    │   │   │
     │   │   └── resources/
     │   │       ├── static/
     │   │       └── application.properties
-    │   │
     │   └── test/
-    │
-    ├── pom.xml
     └── README.md
 ```
 
-## Setup Instructions
+## Run Locally
 
 ### Prerequisites
-
 - Java JDK 21
-- MySQL Server
+- MySQL-compatible database
 - Git
-- Eclipse IDE or another Java IDE
-- Postman (optional, for API testing)
+- Maven (or use the included Maven Wrapper)
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Raj-gore/Shoe-Store-Ecommerce-System.git
+cd Shoe-Store-Ecommerce-System/shoe-store-api
 ```
 
-### 2. Open the Project
+### 2. Create a Database
 
-Open the `shoe-store-api` folder as a Maven project in your IDE.
-
-### 3. Create the Database
-
-Create the MySQL database:
+For a local MySQL setup, create the database:
 
 ```sql
 CREATE DATABASE shoe_store_db;
 ```
 
-### 4. Configure Database Credentials
+### 3. Configure Environment Variables
 
-Configure your MySQL connection in `application.properties` using your local database username and password.
+Configure the database connection and JWT secret using the environment variables expected by the application:
 
-Do not commit actual database credentials to GitHub.
+- `DB_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+- `JWT_SECRET`
 
-### 5. Configure JWT Secret
+Use your own local database credentials and a secure Base64-encoded JWT secret. Never commit real credentials or secrets to GitHub.
 
-Set the `JWT_SECRET` environment variable to a secure Base64-encoded secret before starting the application.
+### 4. Run the Application
 
-Do not share or commit the secret.
-
-### 6. Run the Application
-
-From the `shoe-store-api` directory, run:
+On Windows:
 
 ```bash
 mvnw.cmd spring-boot:run
 ```
 
-On macOS or Linux:
+On macOS/Linux:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-### 7. Open the Application
-
-Open the application in your browser:
-
-```text
-http://localhost:8080
-```
+Open **http://localhost:8080** in your browser.
 
 ## API Endpoints
 
@@ -164,30 +155,36 @@ Protected endpoints require a valid JWT token and the appropriate role.
 
 ## Testing
 
-Run the test suite using the Maven wrapper:
+Run the test suite from the `shoe-store-api` directory:
 
 ```bash
 mvnw.cmd clean test
 ```
 
-The project has passed **57 tests**, with 0 failures and 0 errors in the latest test run.
+**Latest recorded test result:** 57 tests passed, with 0 failures and 0 errors.
 
-## Learning Outcomes
+## Deployment
 
-- Java and Object-Oriented Programming
-- Building REST APIs using Spring Boot
-- Database integration using MySQL and JPA
-- JWT authentication and Spring Security
-- Product and order management
-- Inventory management
-- Frontend and backend integration
-- API testing using Postman
-- Version control using Git and GitHub
+- The Spring Boot application is deployed on Render using Docker.
+- The database is hosted on TiDB Cloud (MySQL-compatible).
+- Deployment configuration and credentials are managed through environment variables.
+- The frontend is served by the Spring Boot application.
+
+## What I Learned
+
+- Developing REST APIs with Java and Spring Boot
+- Applying object-oriented programming principles
+- Integrating a relational database using Spring Data JPA and Hibernate
+- Implementing JWT authentication and role-based authorization
+- Building product, inventory, cart, and order workflows
+- Connecting a frontend with backend APIs
+- Testing APIs with Postman
+- Using Git and GitHub for version control
+- Deploying a Dockerized application
 
 ## Author
 
-**Raj Gore**
-
+**Raj Gore**  
 BE Information Technology Graduate (2026)
 
-GitHub: https://github.com/Raj-gore
+- **GitHub:** https://github.com/Raj-gore
